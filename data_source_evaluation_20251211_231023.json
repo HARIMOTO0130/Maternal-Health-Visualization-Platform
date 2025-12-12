@@ -1,0 +1,234 @@
+{
+  "title": "孕产妇健康数据潜在来源评估报告",
+  "generated_date": "2025-12-11 23:10:23",
+  "evaluation_criteria": {
+    "technical_feasibility": {
+      "weight": 0.3,
+      "description": "技术实现难度"
+    },
+    "anti_crawling_level": {
+      "weight": 0.25,
+      "description": "反爬机制强度"
+    },
+    "data_quality": {
+      "weight": 0.2,
+      "description": "数据质量评分"
+    },
+    "data_quantity": {
+      "weight": 0.15,
+      "description": "数据量预估"
+    },
+    "update_frequency": {
+      "weight": 0.1,
+      "description": "更新频率评分"
+    }
+  },
+  "total_sources_evaluated": 7,
+  "top_recommended_sources": [
+    {
+      "ranking": 1,
+      "name": "UNICEF 孕产妇健康数据门户",
+      "url": "https://data.unicef.org/topic/maternal-health/",
+      "weighted_score": 92.0,
+      "technical_feasibility": 2,
+      "anti_crawling_level": 1
+    },
+    {
+      "ranking": 2,
+      "name": "CDC 健康数据API",
+      "url": "https://data.cdc.gov/browse?q=maternal+health",
+      "weighted_score": 89.0,
+      "technical_feasibility": 2,
+      "anti_crawling_level": 2
+    },
+    {
+      "ranking": 3,
+      "name": "PubMed API",
+      "url": "https://www.ncbi.nlm.nih.gov/home/develop/api/",
+      "weighted_score": 83.0,
+      "technical_feasibility": 3,
+      "anti_crawling_level": 2
+    },
+    {
+      "ranking": 4,
+      "name": "全球健康数据交换(GHDx)",
+      "url": "http://ghdx.healthdata.org/record/ihme-data/gbd-2019-maternal-mortality-1990-2019",
+      "weighted_score": 81.0,
+      "technical_feasibility": 2,
+      "anti_crawling_level": 1
+    },
+    {
+      "ranking": 5,
+      "name": "WHO 开放数据平台",
+      "url": "https://apps.who.int/gho/data/node.home",
+      "weighted_score": 79.0,
+      "technical_feasibility": 3,
+      "anti_crawling_level": 2
+    }
+  ],
+  "sources_detail": [
+    {
+      "name": "UNICEF 孕产妇健康数据门户",
+      "description": "联合国儿童基金会提供的全球孕产妇健康数据，包括统计报告、研究和政策文档",
+      "url": "https://data.unicef.org/topic/maternal-health/",
+      "source_type": "国际组织官方数据",
+      "technical_feasibility": 2,
+      "anti_crawling_level": 1,
+      "data_quality": 5,
+      "data_quantity": 5,
+      "update_frequency": 4,
+      "weighted_score": 92.0,
+      "data_fields": [
+        "产妇年龄",
+        "死亡率",
+        "产前护理",
+        "分娩方式",
+        "地域分布",
+        "时间趋势"
+      ],
+      "sample_url": "https://data.unicef.org/topic/maternal-health/maternal-mortality/",
+      "implementation_notes": "使用简单的HTML解析，主要内容在表格和文章中，可直接提取结构化数据",
+      "evaluation_date": "2025-12-11",
+      "ranking": 1
+    },
+    {
+      "name": "CDC 健康数据API",
+      "description": "美国CDC提供的公开API，包含丰富的孕产妇健康统计数据和研究结果",
+      "url": "https://data.cdc.gov/browse?q=maternal+health",
+      "source_type": "官方API",
+      "technical_feasibility": 2,
+      "anti_crawling_level": 2,
+      "data_quality": 5,
+      "data_quantity": 5,
+      "update_frequency": 5,
+      "weighted_score": 89.0,
+      "data_fields": [
+        "健康指标",
+        "风险因素",
+        "人口统计学数据",
+        "时间序列",
+        "地理分布"
+      ],
+      "sample_url": "https://data.cdc.gov/resource/u8je-q4t5.json",
+      "implementation_notes": "通过API密钥获取JSON数据，无需网页解析，直接使用requests库调用",
+      "evaluation_date": "2025-12-11",
+      "ranking": 2
+    },
+    {
+      "name": "PubMed API",
+      "description": "美国国家医学图书馆提供的医学文献数据库API，包含大量孕产妇健康研究",
+      "url": "https://www.ncbi.nlm.nih.gov/home/develop/api/",
+      "source_type": "学术API",
+      "technical_feasibility": 3,
+      "anti_crawling_level": 2,
+      "data_quality": 5,
+      "data_quantity": 5,
+      "update_frequency": 5,
+      "weighted_score": 83.0,
+      "data_fields": [
+        "标题",
+        "摘要",
+        "作者",
+        "发表日期",
+        "关键词",
+        "研究方法",
+        "结论"
+      ],
+      "sample_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=maternal+health",
+      "implementation_notes": "使用API密钥，实现批量请求和指数退避重试，提取研究摘要和关键发现",
+      "evaluation_date": "2025-12-11",
+      "ranking": 3
+    },
+    {
+      "name": "全球健康数据交换(GHDx)",
+      "description": "提供全球健康数据的综合平台，包含详细的孕产妇健康统计数据",
+      "url": "http://ghdx.healthdata.org/record/ihme-data/gbd-2019-maternal-mortality-1990-2019",
+      "source_type": "研究机构数据平台",
+      "technical_feasibility": 2,
+      "anti_crawling_level": 1,
+      "data_quality": 4,
+      "data_quantity": 4,
+      "update_frequency": 2,
+      "weighted_score": 81.0,
+      "data_fields": [
+        "死亡数据",
+        "疾病负担",
+        "风险因素",
+        "地区统计",
+        "时间序列"
+      ],
+      "sample_url": "http://ghdx.healthdata.org/record/ihme-data/gbd-2019-maternal-mortality-1990-2019",
+      "implementation_notes": "使用简单的文件下载和解析，数据多为CSV或JSON格式",
+      "evaluation_date": "2025-12-11",
+      "ranking": 4
+    },
+    {
+      "name": "WHO 开放数据平台",
+      "description": "WHO提供的开放数据门户，包含全球孕产妇健康统计和研究报告",
+      "url": "https://apps.who.int/gho/data/node.home",
+      "source_type": "国际组织开放数据",
+      "technical_feasibility": 3,
+      "anti_crawling_level": 2,
+      "data_quality": 5,
+      "data_quantity": 5,
+      "update_frequency": 3,
+      "weighted_score": 79.0,
+      "data_fields": [
+        "健康指标",
+        "区域数据",
+        "时间趋势",
+        "政策建议",
+        "研究发现"
+      ],
+      "sample_url": "https://apps.who.int/gho/data/view.main.MATERNALHEALTH-400000v",
+      "implementation_notes": "使用Selenium处理动态加载内容，主要提取表格和图表数据",
+      "evaluation_date": "2025-12-11",
+      "ranking": 5
+    },
+    {
+      "name": "Kaggle 孕产妇健康数据集",
+      "description": "Kaggle平台上的公开孕产妇健康数据集，包含研究数据和竞赛数据",
+      "url": "https://www.kaggle.com/datasets/search?q=maternal+health",
+      "source_type": "社区数据集",
+      "technical_feasibility": 1,
+      "anti_crawling_level": 2,
+      "data_quality": 3,
+      "data_quantity": 3,
+      "update_frequency": 3,
+      "weighted_score": 77.0,
+      "data_fields": [
+        "健康指标",
+        "风险评估",
+        "临床数据",
+        "预测模型数据"
+      ],
+      "sample_url": "https://www.kaggle.com/datasets/csafrit2/maternal-health-risk-data",
+      "implementation_notes": "使用Kaggle API直接下载数据集，或使用requests模拟登录后下载",
+      "evaluation_date": "2025-12-11",
+      "ranking": 6
+    },
+    {
+      "name": "中国妇幼健康监测数据",
+      "description": "中国国家卫生健康委员会发布的妇幼健康监测数据和统计年报",
+      "url": "http://www.nhc.gov.cn/fys/s7903/list.shtml",
+      "source_type": "国内官方数据",
+      "technical_feasibility": 3,
+      "anti_crawling_level": 3,
+      "data_quality": 4,
+      "data_quantity": 4,
+      "update_frequency": 2,
+      "weighted_score": 65.0,
+      "data_fields": [
+        "孕产妇死亡率",
+        "产前检查率",
+        "住院分娩率",
+        "地区分布",
+        "年度统计"
+      ],
+      "sample_url": "http://www.nhc.gov.cn/fys/s7903/202311/4e5e2b2a9e0e4c548b64156e46f7a90f.shtml",
+      "implementation_notes": "使用随机User-Agent和请求延迟，主要解析HTML表格和PDF文档",
+      "evaluation_date": "2025-12-11",
+      "ranking": 7
+    }
+  ]
+}

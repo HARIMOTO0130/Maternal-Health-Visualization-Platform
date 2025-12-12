@@ -408,6 +408,7 @@
 
 <script>
 import axios from 'axios'
+import maternalPredictionService from '../services/maternalPredictionService.js'
 
 export default {
   name: 'AnalysisCenter',
@@ -637,16 +638,24 @@ export default {
     async assessRisk() {
       this.assessing = true
       try {
-        const response = await axios.post('/api/analysis/risk', this.riskForm)
-        if (response.data.code === 200) {
-          this.riskResult = response.data.data
-          this.$message.success('风险评估完成')
-        } else {
-          this.$message.error(response.data.message || '风险评估失败')
+        // 使用风险预测服务调用正确的API端点
+        const result = await maternalPredictionService.predictComprehensiveRisk(this.riskForm)
+        
+        // 转换结果格式以匹配前端期望
+        this.riskResult = {
+          overallRisk: result.overall_risk_level || '低风险',
+          riskBreakdown: [
+            { type: '子痫前期', score: result.preeclampsia?.risk_score || 0 },
+            { type: '妊娠期糖尿病', score: result.gestational_diabetes?.risk_score || 0 },
+            { type: '早产', score: result.preterm_birth?.risk_score || 0 }
+          ],
+          recommendations: ['请根据医生建议定期产检', '保持健康的生活方式', '注意饮食均衡']
         }
+        
+        this.$message.success('风险评估完成')
       } catch (error) {
         console.error('风险评估失败:', error)
-        this.$message.error('风险评估失败')
+        this.$message.error('风险评估失败: ' + error.message)
       } finally {
         this.assessing = false
       }

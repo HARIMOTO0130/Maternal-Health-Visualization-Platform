@@ -735,7 +735,7 @@ export default {
         
         this.starting = true
         
-        this.$http.post('/fetal-monitoring/start', this.monitoringForm)
+        this.$http.post('/api/fetal-monitoring/start', this.monitoringForm)
           .then(response => {
             this.$message.success('监测已开始')
             this.monitoringDialogVisible = false

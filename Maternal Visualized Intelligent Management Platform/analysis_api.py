@@ -764,7 +764,61 @@ def get_statistics_analysis():
             'data': None
         }), 500
 
-# 预测分析API
+# 预测分析API (POST)
+@analysis_bp.route('/api/analysis/predict', methods=['POST'])
+def post_prediction_analysis():
+    """执行预测分析，接收POST请求"""
+    try:
+        # 获取请求数据
+        data = request.get_json()
+        if not data:
+            return jsonify({
+                'code': 400,
+                'message': '请求体不能为空',
+                'data': None
+            }), 400
+        
+        # 根据预测类型进行不同处理
+        prediction_type = data.get('type', 'disease')
+        
+        # 模拟预测结果
+        # 在实际应用中，这里应该调用相应的预测模型
+        prediction_result = {
+            'prediction_id': datetime.now().strftime("pred_%Y%m%d_%H%M%S"),
+            'type': prediction_type,
+            'model': data.get('model', 'default_model'),
+            'algorithm': data.get('algorithm', 'default_algorithm'),
+            'confidence': data.get('confidence', 0.8),
+            'result': {
+                'risk_level': 'low',
+                'probability': 0.15,
+                'recommendations': [
+                    '定期进行产检',
+                    '保持良好的生活习惯',
+                    '如有不适及时就医'
+                ]
+            },
+            'timestamp': datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        }
+        
+        # 记录预测日志
+        print(f"执行预测分析: 类型={prediction_type}, 模型={prediction_result['model']}")
+        
+        return jsonify({
+            'code': 200,
+            'message': '预测分析成功',
+            'data': prediction_result
+        })
+        
+    except Exception as e:
+        print(f"预测分析失败: {str(e)}")
+        return jsonify({
+            'code': 500,
+            'message': f'预测分析失败: {str(e)}',
+            'data': None
+        }), 500
+
+# 预测分析API (GET)
 @analysis_bp.route('/api/analysis/prediction', methods=['GET'])
 def get_prediction_analysis():
     """获取预测分析数据"""

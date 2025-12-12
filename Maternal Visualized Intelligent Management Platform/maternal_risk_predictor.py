@@ -637,6 +637,8 @@ class MaternalRiskPredictor:
             
             # 计算平均风险
             overall_risk = np.mean(risk_scores)
+            # 确保风险值在合理范围内（0.05-0.95），避免出现0%或100%的不合理预测
+            overall_risk = min(0.95, max(0.05, overall_risk))
             # 保留2位小数
             overall_risk = round(overall_risk, 2)
             

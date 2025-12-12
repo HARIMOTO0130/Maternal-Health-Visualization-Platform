@@ -53,6 +53,9 @@ from warning_api import warning_bp
 # 导入营养建议API蓝图
 from nutrition_api import nutrition_bp
 
+# 导入爬虫数据API蓝图
+from crawler_data_api import crawler_data_api
+
 # 注册数据管理API蓝图
 app.register_blueprint(data_bp)
 
@@ -85,6 +88,9 @@ app.register_blueprint(warning_bp)
 
 # 注册营养建议API蓝图
 app.register_blueprint(nutrition_bp)
+
+# 注册爬虫数据API蓝图
+app.register_blueprint(crawler_data_api)
 
 # 初始化AI聊天服务
 from ai_chat_service import init_ai_chat_service
