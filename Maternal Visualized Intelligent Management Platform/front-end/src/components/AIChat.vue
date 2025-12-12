@@ -114,27 +114,11 @@ export default {
       try {
         this.connectionStatus = 'connecting'
         
-        // 使用相对路径连接Socket.IO，通过代理转发到后端
-        this.socket = io('', {
+        // 连接到Socket.IO服务器
+        this.socket = io('http://localhost:8081', {
           transports: ['websocket', 'polling'],
           timeout: 10000,
-          forceNew: true,
-          reconnection: true,
-          reconnectionAttempts: 5,
-          reconnectionDelay: 1000,
-          reconnectionDelayMax: 5000,
-          autoConnect: true,
-          upgrade: true,
-          rememberUpgrade: true,
-          forceJSONP: false,
-          jsonp: false,
-          transportsOptions: {
-            websocket: {
-              extraHeaders: {
-                'Origin': window.location.origin
-              }
-            }
-          }
+          forceNew: true
         })
         
         this.socket.on('connect', () => {
